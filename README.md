@@ -52,13 +52,13 @@ TESTING STUDENT ID NONCHANGEABILITY
 Student ID cannot be changed.
 ```
 
-## Difference between private and readonly**
+## Difference between private and readonly
 
 The `private` keyword restricts access to a property or method within the class in which it is declared. A private property cannot be accessed directly from outside the class.
 
 The `readonly` keyword allows a property to be accessed publicly but prevents it from being modified after its initial assignment.
 
-**2. Why is `$studentId` public readonly while `$scores` is private?**
+ ## Why `$studentId` public readonly while `$scores` is private?
 
 The `$studentId` property is declared as public readonly because the student's ID needs to be accessible from outside the class for identification purposes, but it should not be changed after the object is created.
 
