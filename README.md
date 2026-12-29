@@ -63,3 +63,51 @@ The `readonly` keyword allows a property to be accessed publicly but prevents it
 The `$studentId` property is declared as public readonly because the student's ID needs to be accessible from outside the class for identification purposes, but it should not be changed after the object is created.
 
 The `$scores` property is private because scores should only be managed through the class's methods, such as `addScore()` and `getScore()`. This protects the data from unauthorized direct modification and maintains encapsulation.
+
+## Question 2 – Inheritance
+
+### How to Run
+
+```powershell
+php q2-inheritance/index.php
+```
+
+### Program Output
+
+```text
+PRODUCT SUMMARIES
+Rice (SC1) - GHS 120 | Expiry Date: 2026-10-20
+Milo (SC2) - GHS 45 | Expiry Date: 2027-06-15
+Laptop (EI1) - GHS 4500 | Warranty: 24 months
+Samsung Galaxy (SP1) - GHS 3200 | Warranty: 12 months | Storage: 256GB
+
+CHECKING EXPIRY
+Rice expired: Yes
+Milo expired: No
+
+APPLYING DISCOUNT TO PHONE
+Samsung Galaxy (SP1) - GHS 2880 | Warranty: 12 months | Storage: 256GB
+
+INHERITANCE CHECKS
+Is SmartPhone an instance of Product? Yes
+SmartPhone parent class: ElectronicItem
+ElectronicItem parent class: Product
+```
+
+## Why can SmartPhone access `$this->name` but not `$this->sku`?**
+
+The `$name` property is protected in the Product class. This allows the class itself and its subclasses, including SmartPhone, to access it. However, `$sku` is private, meaning it can only be accessed directly within the Product class where it was declared. Subclasses must use the public `getSku()` method to retrieve it.
+
+## Why is getSku() declared final?**
+
+The `final` keyword prevents subclasses from overriding the `getSku()` method. This protects the original implementation and ensures that all subclasses use the same method provided by the Product class. Attempting to override it in FoodItem causes a PHP fatal error because final methods cannot be overridden.
+
+## Attempting to Override the Final getSku() Method**
+
+When I attempted to override the `getSku()` method in the `FoodItem` subclass, PHP generated the following error:
+
+```text
+PHP Fatal error: Cannot override final method Product::getSku()
+```
+
+This error occurs because the `getSku()` method was declared with the `final` keyword in the parent `Product` class. In PHP, a final method cannot be overridden by any subclass. This restriction preserves the original implementation and ensures that subclasses use the inherited method instead of redefining it.
