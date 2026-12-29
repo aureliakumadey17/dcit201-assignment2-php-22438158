@@ -199,4 +199,5 @@ The `export()` method is final to ensure that all report exporters follow the sa
 
 ### AI Use Declaration
 
-Artificial Intelligence tools were used as supplementary learning to support understanding of the assignment. Assistance included clarifying programming concepts, explaining errors, supporting debugging and reviewing aspects of the implementation. 
+I acknowledge that Artificial Intelligence tools were used as supplementary learning to support understanding of the assignment. Assistance included clarifying programming concepts, explaining errors, supporting debugging and reviewing aspects of the implementation.
+AI assistance does not replace my own learning or understanding.
