@@ -110,7 +110,7 @@ When I attempted to override the `getSku()` method in the `FoodItem` subclass, P
 PHP Fatal error: Cannot override final method Product::getSku()
 ```
 
-This error occurs because the `getSku()` method was declared with the `final` keyword in the parent `Product` class. In PHP, a final method cannot be overridden by any subclass. This restriction preserves the original implementation and ensures that subclasses use the inherited method instead of redefining it.
+This error occurs because the `getSku()` method was declared with the `final` keyword in the parent `Product` class. The final method cannot be overridden by any subclass. This restriction preserves the original implementation and ensures that subclasses use the inherited method instead of redefining it.
 
 ## Question 3: Polymorphism 
 
@@ -135,12 +135,63 @@ INVALID MOBILE MONEY NUMBER REJECTION TEST
 Phone number must contain exactly 10 digits and start with 0.
 ```
 
-### Explanation
-
  ## How checkout() to works with different payment types
 
 The checkout() function accepts a PaymentMethod interface. Each payment class implements the interface and provides its own getName() and getFee() methods. Therefore, checkout() can process different payment objects using the same code without checking their individual classes.
 
 ## Adding a GiftVoucher payment method without changing checkout()
 
-I would create a GiftVoucher class that implements the PaymentMethod interface. It would provide its own getName() and getFee() methods. Since it implements the same interface, it can be passed directly to checkout() without changing the function.
+I would create a GiftVoucher class that implements the PaymentMethod interface. It would provide its own getName() and getFee() methods. Since it implements the same interface, it can be passed directly to checkout() without its function changing.
+
+
+## Question 4: Abstraction 
+
+### How to Run:
+
+```bash
+php q4-abstraction/index.php
+```
+
+### Actual Program Output
+
+```text
+CSV REPORT
+
+Student,DCIT201,DCIT203
+Aurelia,85,78
+Kelsie,72,80
+Ayanaa,90,88
+
+Records: 3
+Generated on 2026-12-29
+
+MARKDOWN REPORT
+
+# Student Scores Report
+
+| Student | DCIT201 | DCIT203 |
+| --- | --- | --- |
+| Aurelia | 85 | 78 |
+| Kelsie | 72 | 80 |
+| Ayanaa | 90 | 88 |
+
+Records: 3
+Generated on 2026-12-29
+
+SAVING REPORTS
+C:\Users\Admin\Documents\dcit201-assignment2-php-22438158\q4-abstraction/output/student-scores.csv
+C:\Users\Admin\Documents\dcit201-assignment2-php-22438158\q4-abstraction/output/student-scores.md
+
+TESTING ABSTRACT CLASS
+Cannot instantiate ReportExporter because it is abstract.
+```
+
+## Why `export()` is final while `formatHeader()` and `formatRow()` are abstract
+
+The `export()` method is final to ensure that all report exporters follow the same export process. This prevents subclasses from changing the overall process. `formatHeader()` and `formatRow()` methods are abstract because different exporters need different formatting implementations.
+
+## Comparing the roles of the interface, abstract class and trait 
+
+- Interface (`Exportable`): Defines the required methods, `export()` and `getFileExtension()`, that implementing classes must provide.
+- Abstract class (`ReportExporter`): Provides a common structure for report exporters. It implements the interface, uses the trait, stores the report title and date and defines the export process.
+- Trait (`Timestampable`): Provides reusable timestamp functionality through the `stamp()` method which can be used by different classes multiple times without requiring inheritance.
