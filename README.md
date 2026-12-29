@@ -195,3 +195,8 @@ The `export()` method is final to ensure that all report exporters follow the sa
 - Interface (`Exportable`): Defines the required methods, `export()` and `getFileExtension()`, that implementing classes must provide.
 - Abstract class (`ReportExporter`): Provides a common structure for report exporters. It implements the interface, uses the trait, stores the report title and date and defines the export process.
 - Trait (`Timestampable`): Provides reusable timestamp functionality through the `stamp()` method which can be used by different classes multiple times without requiring inheritance.
+
+
+### AI Use Declaration
+
+Artificial Intelligence tools were used as supplementary learning to support understanding of the assignment. Assistance included clarifying programming concepts, explaining errors, supporting debugging and reviewing aspects of the implementation. 
