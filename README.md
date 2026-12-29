@@ -94,15 +94,15 @@ SmartPhone parent class: ElectronicItem
 ElectronicItem parent class: Product
 ```
 
-## Why can SmartPhone access `$this->name` but not `$this->sku`?**
+## Why can SmartPhone access `$this->name` but not `$this->sku`?
 
 The `$name` property is protected in the Product class. This allows the class itself and its subclasses, including SmartPhone, to access it. However, `$sku` is private, meaning it can only be accessed directly within the Product class where it was declared. Subclasses must use the public `getSku()` method to retrieve it.
 
-## Why is getSku() declared final?**
+## Why is getSku() declared final?
 
 The `final` keyword prevents subclasses from overriding the `getSku()` method. This protects the original implementation and ensures that all subclasses use the same method provided by the Product class. Attempting to override it in FoodItem causes a PHP fatal error because final methods cannot be overridden.
 
-## Attempting to Override the Final getSku() Method**
+## Attempting to Override the Final getSku() Method
 
 When I attempted to override the `getSku()` method in the `FoodItem` subclass, PHP generated the following error:
 
@@ -111,3 +111,36 @@ PHP Fatal error: Cannot override final method Product::getSku()
 ```
 
 This error occurs because the `getSku()` method was declared with the `final` keyword in the parent `Product` class. In PHP, a final method cannot be overridden by any subclass. This restriction preserves the original implementation and ensures that subclasses use the inherited method instead of redefining it.
+
+## Question 3: Polymorphism 
+
+### How to Run
+From the main assignment folder, run:
+
+```bash
+php q3-polymorphism/index.php
+```
+
+### Actual Program Output
+
+```text
+Amount: GHS 200 Payment Method: MTN Mobile Money (0244567765) Fee: GHS 2 Total: GHS 202
+Amount: GHS 200 Payment Method: Card Payment (****5678) Fee: GHS 5 Total: GHS 205
+Amount: GHS 200 Payment Method: Cash Payment Fee: GHS 0 Total: GHS 200
+Amount: GHS 200 Payment Method: Bank Transfer (GCB Bank) Fee: GHS 3.5 Total: GHS 203.5
+
+TOTAL FEES: GHS 10.50
+
+INVALID MOBILE MONEY NUMBER REJECTION TEST
+Phone number must contain exactly 10 digits and start with 0.
+```
+
+### Explanation
+
+ ## How checkout() to works with different payment types
+
+The checkout() function accepts a PaymentMethod interface. Each payment class implements the interface and provides its own getName() and getFee() methods. Therefore, checkout() can process different payment objects using the same code without checking their individual classes.
+
+## Adding a GiftVoucher payment method without changing checkout()
+
+I would create a GiftVoucher class that implements the PaymentMethod interface. It would provide its own getName() and getFee() methods. Since it implements the same interface, it can be passed directly to checkout() without changing the function.
